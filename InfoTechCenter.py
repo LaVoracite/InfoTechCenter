@@ -7,8 +7,15 @@ window = tk.Tk()
 
 window.title("Hello")
 
+window.geometry("1000x600")
+window.config(bg= "black")
+main_label = tk.Label(window, text="Welcome Back",
+bg= "blue",
+#fg= "darkred"
+font= ("Times New Roman", 13))
+main_label.pack
 
-
+window.mainloop()
 
 #print ("****************************\n")
 #print ("\tWelcome back\n")
