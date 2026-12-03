@@ -11,9 +11,9 @@ window.geometry("1000x600")
 window.config(bg= "black")
 main_label = tk.Label(window, text="Welcome Back",
 bg= "blue",
-#fg= "darkred"
+fg= "white",
 font= ("Times New Roman", 13))
-main_label.pack
+main_label.pack()
 
 window.mainloop()
 
