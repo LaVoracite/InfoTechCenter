@@ -2,30 +2,52 @@
 
 #possible window?
 import tkinter as tk
+import sys
+import random
+from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel,
+                             QVBoxLayout, QProgressBar, QFrame)
+from PyQt5.QtCore import QTimer, Qt
+from PyQt5.QtGui import QFont
 
 
-window = tk.Tk()
-
-window.title("Hello")
-
-def on_click(event):
-    ("Test")
-window.bind("<Button-1>", on_click)
-
-window.geometry("1000x600")
-window.config(bg= "black")
-main_label = tk.Label(window, text="Welcome Back",
-bg= "blue",
-fg= "white",
-font= ("Times New Roman", 13), width=30, height=2)
-main_label.place(x=350, y=100)
+STYLESHEET = """
+QMainWindow {
+    background-color: #9ec1a3;
+}
+QFrame#card {
+    background-color: #38332c;
+    border-radius: 14px;
+    border: 1px solid #3b3d52;
+}"""
 
 
-window.mainloop()
+class StartingWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("TestObject")
+        self.setStyleSheet(STYLESHEET)
+        self.setFixedSize(720, 600)
 
-#print ("****************************\n")
-#print ("\tWelcome back\n")
-#print ("****************************")
+        card = QWidget()
+        card.setObjectName("Base")
+        card.setFixedSize(560, 440)
 
-#print ("\nDrive Safe")
+        welcome = QLabel()
+        welcome.setText("Welcome and enjoy the ride.")
 
+        card_layout = QVBoxLayout(welcome)
+        card_layout.addStretch()
+        card_layout.addStretch()
+
+        layout = QVBoxLayout()
+        layout.addStretch
+        layout.addWidget(card, alignment=Qt.AlignCenter)
+        layout.addStretch()
+        self.setCentralWidget(welcome)
+        
+
+        
+app = QApplication([])
+window = StartingWindow()
+window.show()
+app.exec()
